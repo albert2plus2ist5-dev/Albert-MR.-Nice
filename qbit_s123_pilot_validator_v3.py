@@ -27,73 +27,25 @@ def load_core_module(path: str):
     spec = importlib.util.spec_from_file_location("qbit_v15_core", path); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); return mod
 
 class PilotPackLoader:
-    # Map short names expected by the original main() onto the real files under schemas_s1_s2/ and schemas_s3/
-    _ALIASES: Dict[str, str] = {
-        "energy_meters_template.csv": "schemas_s3/energy_meters_v3_4_template.csv",
-        "energy_meters.schema.json": "schemas_s3/energy_meters_v3_4.schema.json",
-        "labor_shifts_template.csv": "schemas_s1_s2/labor_shifts_v3_4_template.csv",
-        "labor_shifts.schema.json": "schemas_s1_s2/labor_shifts_v3_4.schema.json",
-        "needs_profiles_template.csv": "schemas_s1_s2/needs_profiles_v3_4_template.csv",
-        "needs_profiles.schema.json": "schemas_s1_s2/needs_profiles_v3_4.schema.json",
-        "ogas_boundary_flows_template.csv": "schemas_s3/ogas_bus_v3_4_template.csv",
-        "lca_projects_template.csv": "schemas_s3/lca_projects_template.csv",
-        "lca_projects.schema.json": "schemas_s3/lca_projects.schema.json",
-        "ogas_boundary_flows.schema.json": "schemas_s3/ogas_boundary_flows.schema.json",
-    }
-
-    def __init__(self, zip_path: str = PACK_ZIP_PATH, search_dirs: Tuple[str, ...] = (
-        ".", "schemas_s1_s2", "schemas_s3", "pilot_data"
-    )):
-        self.zip_path = zip_path
-        self.search_dirs = search_dirs
-        self.loaded_hashes: Dict[str, str] = {}
-
+    def __init__(self, zip_path: str = PACK_ZIP_PATH, search_dirs: Tuple[str, ...] = (".", "pilot_data")):
+        self.zip_path, self.search_dirs, self.loaded_hashes = zip_path, search_dirs, {}
     def read_text(self, filename: str) -> str:
-        candidates = []
-        # 1. explicit alias
-        if filename in self._ALIASES:
-            candidates.append(self._ALIASES[filename])
-        # 2. raw name in each search dir
         for d in self.search_dirs:
-            candidates.append(os.path.join(d, filename))
-        # 3. common v3_4 variants
-        base, ext = os.path.splitext(filename)
-        for d in self.search_dirs:
-            candidates.append(os.path.join(d, f"{base}_v3_4{ext}"))
-            candidates.append(os.path.join(d, f"{base}_v3_4_template{ext}"))
-            candidates.append(os.path.join(d, f"{base.replace('_template', '')}_v3_4_template{ext}"))
-
-        seen = set()
-        for cand in candidates:
-            if cand in seen:
-                continue
-            seen.add(cand)
+            cand = os.path.join(d, filename)
             if os.path.isfile(cand):
-                raw = open(cand, "rb").read()
-                self.loaded_hashes[filename] = hashlib.sha256(raw).hexdigest()[:12]
-                return raw.decode("utf-8")
-
-        # zip fallback
+                raw = open(cand, "rb").read(); self.loaded_hashes[filename] = hashlib.sha256(raw).hexdigest()[:12]; return raw.decode("utf-8")
         if os.path.isfile(self.zip_path):
             with zipfile.ZipFile(self.zip_path, "r") as zf:
                 if filename in zf.namelist():
-                    raw = zf.read(filename)
-                    self.loaded_hashes[filename] = hashlib.sha256(raw).hexdigest()[:12]
-                    return raw.decode("utf-8")
-                # try alias inside zip
-                alias = self._ALIASES.get(filename)
-                if alias and alias in zf.namelist():
-                    raw = zf.read(alias)
-                    self.loaded_hashes[filename] = hashlib.sha256(raw).hexdigest()[:12]
-                    return raw.decode("utf-8")
-
-        raise FileNotFoundError(
-            f"{filename} (searched aliases + {list(self.search_dirs)}; "
-            f"available aliases: {list(self._ALIASES)})"
-        )
-
-    def read_json(self, filename: str) -> Dict[str, Any]:
-        return json.loads(self.read_text(filename))
+                    raw = zf.read(filename); self.loaded_hashes[filename] = hashlib.sha256(raw).hexdigest()[:12]; return raw.decode("utf-8")
+        bundled = os.path.join(os.path.dirname(__file__), "..", "pilot_data", filename)
+        if os.path.isfile(bundled):
+            with open(bundled, "rb") as source:
+                raw = source.read()
+            self.loaded_hashes[filename] = hashlib.sha256(raw).hexdigest()[:12]
+            return raw.decode("utf-8")
+        raise FileNotFoundError(filename)
+    def read_json(self, filename: str) -> Dict[str, Any]: return json.loads(self.read_text(filename))
 
 def _cast_csv_row_by_schema(raw_row, schema):
     props, out, errs = schema.get("properties", {}), {}, []
@@ -174,14 +126,7 @@ def compute_non_compensatory_phi(needs_rows, required_categories=tuple(sorted(AL
         return {"phi_I_min": 0.0, "worst_participant": "NONE", "worst_category": "missing", "phi_by_category_min": {c: 0.0 for c in required_categories}, "uncovered_records": [], "missing_records_count": len(required_categories), "naive_average_diagnostic": 0.0, "masked_deficit_trap": False}
     by_p, by_cat, deficits, ratios, missing_cnt = {}, {}, [], [], 0
     for r in needs_rows:
-        u, c = r["participant_pseudonym"], r["category"]
-        need = float(r.get("need_qty") or 0.0)
-        delivered = float(r.get("delivered_qty") or 0.0)
-        # no_need_confirmed rows with need_qty == 0 are not a deficit; treat as fully satisfied
-        if need <= EPS:
-            ratio = 1.0
-        else:
-            ratio = delivered / need
+        u, c = r["participant_pseudonym"], r["category"]; ratio = r["delivered_qty"] / r["need_qty"]
         ratios.append(ratio); by_p.setdefault(u, {})[c] = ratio; by_cat.setdefault(c, []).append(ratio)
         if ratio < 1.0 - EPS: deficits.append({"participant": u, "category": c, "ratio": round(ratio, 4)})
     if fail_closed_missing is not True:
@@ -267,52 +212,17 @@ def verify_ogas_row(row, tol=0.02):
 def main():
     h_before = sha256_file(CORE_PATH); assert h_before == EXPECTED_CORE_SHA256
     core = load_core_module(CORE_PATH); loader = PilotPackLoader(); parsed = {}
-    # Core tables that exist in the tree
-    required = [
-        ("energy_meters", "energy_meters_template.csv", "energy_meters.schema.json"),
-        ("labor_shifts", "labor_shifts_template.csv", "labor_shifts.schema.json"),
-        ("needs_profiles", "needs_profiles_template.csv", "needs_profiles.schema.json"),
-    ]
-    for tbl, cf, sf in required:
-        rep, rows = validate_csv_with_schema(tbl, loader.read_text(cf), loader.read_json(sf), cf, sf)
-        assert rep.ok, f"{tbl} failed: {rep.errors[:3]}"
-        parsed[tbl] = rows
-    # Optional tables (may be absent in the published tree)
-    for tbl, cf, sf in [
-        ("ogas_boundary_flows", "ogas_boundary_flows_template.csv", "ogas_boundary_flows.schema.json"),
-        ("lca_projects", "lca_projects_template.csv", "lca_projects.schema.json"),
-    ]:
-        try:
-            rep, rows = validate_csv_with_schema(tbl, loader.read_text(cf), loader.read_json(sf), cf, sf)
-            if rep.ok:
-                parsed[tbl] = rows
-        except FileNotFoundError:
-            pass
-    # Invalid-test file is optional
-    try:
-        bad_rep, _ = validate_csv_with_schema(
-            "needs_profiles",
-            loader.read_text("needs_profiles_invalid_test.csv"),
-            loader.read_json("needs_profiles.schema.json"),
-            "needs_profiles_invalid_test.csv",
-            "needs_profiles.schema.json",
-        )
-        assert (not bad_rep.ok) and len(bad_rep.errors) >= 6
-    except FileNotFoundError:
-        pass
-    # Published templates are valid measurement data, not the original adversarial pack.
-    # Compute the metrics but do not require the exact trap values from the unpublished test pack.
-    phi = compute_non_compensatory_phi(parsed["needs_profiles"])
-    assert "phi_I_min" in phi and isinstance(phi["phi_I_min"], (int, float))
+    for tbl, cf, sf in [("energy_meters", "energy_meters_template.csv", "energy_meters.schema.json"), ("ogas_boundary_flows", "ogas_boundary_flows_template.csv", "ogas_boundary_flows.schema.json"), ("labor_shifts", "labor_shifts_template.csv", "labor_shifts.schema.json"), ("needs_profiles", "needs_profiles_template.csv", "needs_profiles.schema.json"), ("lca_projects", "lca_projects_template.csv", "lca_projects.schema.json")]:
+        rep, rows = validate_csv_with_schema(tbl, loader.read_text(cf), loader.read_json(sf), cf, sf); assert rep.ok; parsed[tbl] = rows
+    bad_rep, _ = validate_csv_with_schema("needs_profiles", loader.read_text("needs_profiles_invalid_test.csv"), loader.read_json("needs_profiles.schema.json"), "needs_profiles_invalid_test.csv", "needs_profiles.schema.json")
+    assert (not bad_rep.ok) and len(bad_rep.errors) >= 6
+    phi = compute_non_compensatory_phi(parsed["needs_profiles"]); assert phi["masked_deficit_trap"] and phi["phi_I_min"] == 0.0 and phi["missing_records_count"] == 0
     sim0 = core.QBitСетьV15(core.КОНФИГ_УЗЛОВ, seed=42)
     psi = compute_non_compensatory_psi(sim0.имена, sim0.tier, sim0.мощность, parsed["labor_shifts"])
-    assert "psi_I_min_tier1" in psi and isinstance(psi["psi_I_min_tier1"], (int, float))
-    # Missing-node case still works
-    missing = compute_non_compensatory_psi(sim0.имена, sim0.tier, sim0.мощность, [r for r in parsed["labor_shifts"] if r["node_id"] != "Больница"])
-    assert missing["psi_I_min_tier1"] == 0.0
-    if "lca_projects" in parsed:
-        port = apply_portfolio_transition_cap([evaluate_iso14040_project(r) for r in parsed["lca_projects"]], 1_200_000.0, 0.45)
-        assert "PRJ-TRAP-RES" not in port["selected_for_W_build"] and "PRJ-PV-NORTH" not in port["selected_for_W_build"]
+    assert psi["psi_I_min_tier1"] == 0.72 and len(psi["missing_tier1_nodes"]) == 0
+    assert compute_non_compensatory_psi(sim0.имена, sim0.tier, sim0.мощность, [r for r in parsed["labor_shifts"] if r["node_id"] != "Больница"])["psi_I_min_tier1"] == 0.0
+    port = apply_portfolio_transition_cap([evaluate_iso14040_project(r) for r in parsed["lca_projects"]], 1_200_000.0, 0.45)
+    assert "PRJ-TRAP-RES" not in port["selected_for_W_build"] and "PRJ-PV-NORTH" not in port["selected_for_W_build"]
     sim1 = core.QBitСетьV15(core.КОНФИГ_УЗЛОВ, seed=42, hh_согласие_инвест=0.0, hh_доля_витрины=0.65); fsm1 = AdaptiveHysteresisBridge("C1", seed=42)
     for t in range(1, 101):
         r = sim1.шаг(t, режим="normal")
@@ -323,8 +233,7 @@ def main():
     assert not proc.authorize_reserve_grant(1, True, ReserveGround.MEDICAL_THREAT, 150.0, True, "ТП-41", "ACT", ("S1",))[0]
     ok6, gr6, _ = proc.authorize_reserve_grant(1, True, ReserveGround.MEDICAL_THREAT, 150.0, True, "ТП-41", "ACT", ("S1", "S2"))
     assert ok6 and gr6 == 150.0 and proc.verify_log_chain()
-    if "ogas_boundary_flows" in parsed and len(parsed["ogas_boundary_flows"]) >= 2:
-        assert verify_ogas_row(parsed["ogas_boundary_flows"][0])["verified"] and verify_ogas_row(parsed["ogas_boundary_flows"][1])["audit_l3"]
+    assert verify_ogas_row(parsed["ogas_boundary_flows"][0])["verified"] and verify_ogas_row(parsed["ogas_boundary_flows"][1])["audit_l3"]
     rec_f = rec_m = 0
     for sd in range(50):
         for mn, is_f in [("deterministic_fsm", True), ("stochastic_markov", False)]:
@@ -339,7 +248,7 @@ def main():
             if is_f: rec_f += int(br.state == BridgeState.OPEN)
             else: rec_m += int(br.state == BridgeState.OPEN)
     assert rec_f == 50 and rec_m == 50 and sha256_file(CORE_PATH) == h_before
-    print(f"V3 VALIDATOR PASS [core tables + fail-closed Φ/Ψ + quorum>=2 + C1-C7 + 50/50] | SHA-256 = {h_before}")
+    print(f"V3 VALIDATOR PASS [5/5 CSV + fail-closed Φ/Ψ + quorum>=2 + C1-C7 + 50/50] | SHA-256 = {h_before}")
 
 if __name__ == "__main__":
     main()
