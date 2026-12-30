@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QBit S-2 PLS Startup Application (v3.4 Tranche & Ostrom Gate)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_record_id",
+    "period_id",
+    "timestamp_utc",
+    "applicant_id",
+    "requested_cap_q",
+    "base_typical_cap_q",
+    "peer_guarantor_ids",
+    "record_kind"
+  ],
+  "properties": {
+    "source_record_id": {
+      "type": "string",
+      "pattern": "^PLS-[A-Z0-9_-]{3,24}$"
+    },
+    "period_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "applicant_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,24}$"
+    },
+    "requested_cap_q": {
+      "type": "number",
+      "exclusiveMinimum": 0.0
+    },
+    "base_typical_cap_q": {
+      "type": "number",
+      "exclusiveMinimum": 0.0
+    },
+    "peer_guarantor_ids": {
+      "type": "string"
+    },
+    "record_kind": {
+      "type": "string",
+      "const": "pls_application"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QBit S-3 Energy Meters with Auto-Carnot Heat/Cooling & Role Separation (v3.4)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_record_id",
+    "period_id",
+    "timestamp_utc",
+    "cell_id",
+    "node_id",
+    "meter_id",
+    "calibration_id",
+    "meter_role",
+    "carrier_type",
+    "temp_c",
+    "t_ambient_c",
+    "e_gross_kwh",
+    "e_self_kwh",
+    "input_exergy_kwh",
+    "eta_ex_measured",
+    "unit",
+    "record_kind"
+  ],
+  "properties": {
+    "source_record_id": {
+      "type": "string",
+      "pattern": "^EM-[A-Z0-9_-]{3,24}$"
+    },
+    "period_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,32}$"
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "meter_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,32}$"
+    },
+    "calibration_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,32}$"
+    },
+    "meter_role": {
+      "type": "string",
+      "enum": [
+        "primary_generation",
+        "secondary_conversion"
+      ]
+    },
+    "carrier_type": {
+      "type": "string",
+      "enum": [
+        "electricity",
+        "mechanical",
+        "heat",
+        "cooling",
+        "chemical_fuel"
+      ]
+    },
+    "temp_c": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "t_ambient_c": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "e_gross_kwh": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "e_self_kwh": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "input_exergy_kwh": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "eta_ex_measured": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0
+    },
+    "unit": {
+      "type": "string",
+      "const": "kWh"
+    },
+    "record_kind": {
+      "type": "string",
+      "const": "measurement"
+    }
+  }
+}

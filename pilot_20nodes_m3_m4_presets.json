@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0",
+  "status": "cold_start_priors_to_be_replaced_by_live_ogas_Q1",
+  "core_reference_sha256": "b5243dbfdf0715a536ee1de0ddc1d4534b3603e0bc4e97770e4560c9c0fad671",
+  "nodes": [
+    {
+      "node_idx": 0,
+      "node_id": "Электростанция_1",
+      "sector": "энергия",
+      "tier": 1.0,
+      "native_output_unit": "kWh_out",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 1.11,
+        "eta_ex_prior": 0.9,
+        "labor_h_per_unit": 0.0004
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 1.14,
+        "eta_ex_prior": 0.88,
+        "labor_h_per_unit": 0.0006
+      },
+      "source_ref": "Fraunhofer ISE 2026 (сеть/ветер+буфер)"
+    },
+    {
+      "node_idx": 1,
+      "node_id": "Электростанция_2",
+      "sector": "энергия",
+      "tier": 1.0,
+      "native_output_unit": "kWh_out",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 1.15,
+        "eta_ex_prior": 0.87,
+        "labor_h_per_unit": 0.0005
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 1.18,
+        "eta_ex_prior": 0.85,
+        "labor_h_per_unit": 0.0007
+      },
+      "source_ref": "Fraunhofer ISE 2026 (СЭС+биогаз ТЭЦ)"
+    },
+    {
+      "node_idx": 2,
+      "node_id": "Ферма_Зерно_Молоко",
+      "sector": "сырьё_еда",
+      "tier": 1.0,
+      "native_output_unit": "kg_eq",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 0.656,
+        "eta_ex_prior": 0.5,
+        "labor_h_per_unit": 0.0009
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 0.444,
+        "eta_ex_prior": 0.52,
+        "labor_h_per_unit": 0.0025
+      },
+      "source_ref": "Destatis/KTBL 2026 (зерно+молоко)"
+    },
+    {
+      "node_idx": 3,
+      "node_id": "Ферма_Овощи_Фрукты",
+      "sector": "сырьё_еда",
+      "tier": 1.0,
+      "native_output_unit": "kg_eq",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 0.42,
+        "eta_ex_prior": 0.48,
+        "labor_h_per_unit": 0.012
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 0.29,
+        "eta_ex_prior": 0.5,
+        "labor_h_per_unit": 0.022
+      },
+      "source_ref": "KTBL Gemüsebau / Öko 2026"
+    },
+    {
+      "node_idx": 4,
+      "node_id": "Пекарня_Центр",
+      "sector": "выпечка",
+      "tier": 1.0,
+      "native_output_unit": "kg_bread",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 1.35,
+        "eta_ex_prior": 0.46,
+        "labor_h_per_unit": 0.045
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 1.15,
+        "eta_ex_prior": 0.54,
+        "labor_h_per_unit": 0.055
+      },
+      "source_ref": "Eurostat/Bäckerei-Benchmark (электропечь)"
+    },
+    {
+      "node_idx": 5,
+      "node_id": "Пекарня_Район",
+      "sector": "выпечка",
+      "tier": 1.0,
+      "native_output_unit": "kg_bread",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 1.45,
+        "eta_ex_prior": 0.44,
+        "labor_h_per_unit": 0.055
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 1.22,
+        "eta_ex_prior": 0.52,
+        "labor_h_per_unit": 0.065
+      },
+      "source_ref": "KTBL/Handwerk малая пекарня"
+    },
+    {
+      "node_idx": 6,
+      "node_id": "Продуктовый_рынок",
+      "sector": "розница",
+      "tier": 1.0,
+      "native_output_unit": "basket_u",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 0.85,
+        "eta_ex_prior": 0.55,
+        "labor_h_per_unit": 0.08
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 0.68,
+        "eta_ex_prior": 0.62,
+        "labor_h_per_unit": 0.095
+      },
+      "source_ref": "Eurostat cold-chain & retail"
+    },
+    {
+      "node_idx": 7,
+      "node_id": "Хозяйственный_рынок",
+      "sector": "розница",
+      "tier": 1.5,
+      "native_output_unit": "item_eq",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 0.52,
+        "eta_ex_prior": 0.6,
+        "labor_h_per_unit": 0.06
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 0.44,
+        "eta_ex_prior": 0.65,
+        "labor_h_per_unit": 0.07
+      },
+      "source_ref": "Eurostat non-food retail"
+    },
+    {
+      "node_idx": 8,
+      "node_id": "Грузовой_автопарк",
+      "sector": "логистика",
+      "tier": 1.0,
+      "native_output_unit": "t_km",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 0.92,
+        "eta_ex_prior": 0.34,
+        "labor_h_per_unit": 0.035
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 0.58,
+        "eta_ex_prior": 0.68,
+        "labor_h_per_unit": 0.04
+      },
+      "source_ref": "Eurostat/UBA (дизель M3 vs эл.-транспорт M4)"
+    },
+    {
+      "node_idx": 9,
+      "node_id": "Автомастерская",
+      "sector": "сервис",
+      "tier": 1.5,
+      "native_output_unit": "rep_h",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 4.2,
+        "eta_ex_prior": 0.52,
+        "labor_h_per_unit": 1.0
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 3.6,
+        "eta_ex_prior": 0.58,
+        "labor_h_per_unit": 1.05
+      },
+      "source_ref": "Кraftfahrzeug-Handwerk DE"
+    },
+    {
+      "node_idx": 10,
+      "node_id": "Модульная_мастерская",
+      "sector": "производство",
+      "tier": 1.0,
+      "native_output_unit": "mod_u",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 14.5,
+        "eta_ex_prior": 0.55,
+        "labor_h_per_unit": 1.8
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 11.8,
+        "eta_ex_prior": 0.62,
+        "labor_h_per_unit": 2.1
+      },
+      "source_ref": "Eurostat MFA / Remanufacturing"
+    },
+    {
+      "node_idx": 11,
+      "node_id": "Больница",
+      "sector": "здоровье",
+      "tier": 1.0,
+      "native_output_unit": "visit_eq",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 18.0,
+        "eta_ex_prior": 0.5,
+        "labor_h_per_unit": 1.5
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 15.5,
+        "eta_ex_prior": 0.56,
+        "labor_h_per_unit": 1.5
+      },
+      "source_ref": "DE Krankenhaus-Energiebenchmark"
+    },
+    {
+      "node_idx": 12,
+      "node_id": "Центр_здоровья",
+      "sector": "здоровье",
+      "tier": 1.0,
+      "native_output_unit": "visit_eq",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 5.5,
+        "eta_ex_prior": 0.55,
+        "labor_h_per_unit": 0.75
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 4.7,
+        "eta_ex_prior": 0.62,
+        "labor_h_per_unit": 0.75
+      },
+      "source_ref": "Амбулаторная профилактика DE"
+    },
+    {
+      "node_idx": 13,
+      "node_id": "Школа",
+      "sector": "образование",
+      "tier": 1.0,
+      "native_output_unit": "pupil_d",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 3.8,
+        "eta_ex_prior": 0.58,
+        "labor_h_per_unit": 0.35
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 3.1,
+        "eta_ex_prior": 0.65,
+        "labor_h_per_unit": 0.35
+      },
+      "source_ref": "Schulbau Energie-Benchmark DE"
+    },
+    {
+      "node_idx": 14,
+      "node_id": "Детский_сад",
+      "sector": "образование",
+      "tier": 1.0,
+      "native_output_unit": "child_d",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 4.1,
+        "eta_ex_prior": 0.58,
+        "labor_h_per_unit": 0.5
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 3.4,
+        "eta_ex_prior": 0.65,
+        "labor_h_per_unit": 0.5
+      },
+      "source_ref": "Kita Energie-Benchmark DE"
+    },
+    {
+      "node_idx": 15,
+      "node_id": "НИИ",
+      "sector": "образование",
+      "tier": 1.0,
+      "native_output_unit": "rd_u",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 9.5,
+        "eta_ex_prior": 0.6,
+        "labor_h_per_unit": 2.2
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 8.2,
+        "eta_ex_prior": 0.66,
+        "labor_h_per_unit": 2.2
+      },
+      "source_ref": "Forschung/Labor Benchmark DE"
+    },
+    {
+      "node_idx": 16,
+      "node_id": "Парикмахерская",
+      "sector": "уход",
+      "tier": 2.0,
+      "native_output_unit": "svc_u",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 1.4,
+        "eta_ex_prior": 0.62,
+        "labor_h_per_unit": 0.6
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 1.15,
+        "eta_ex_prior": 0.68,
+        "labor_h_per_unit": 0.6
+      },
+      "source_ref": "Handwerk Dienstleistung DE"
+    },
+    {
+      "node_idx": 17,
+      "node_id": "Косметическая_студия",
+      "sector": "уход",
+      "tier": 2.0,
+      "native_output_unit": "svc_u",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 1.8,
+        "eta_ex_prior": 0.6,
+        "labor_h_per_unit": 0.8
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 1.45,
+        "eta_ex_prior": 0.66,
+        "labor_h_per_unit": 0.8
+      },
+      "source_ref": "Dienstleistung DE"
+    },
+    {
+      "node_idx": 18,
+      "node_id": "Бытовой_ремонт",
+      "sector": "сервис",
+      "tier": 1.5,
+      "native_output_unit": "rep_h",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 2.6,
+        "eta_ex_prior": 0.58,
+        "labor_h_per_unit": 1.0
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 2.2,
+        "eta_ex_prior": 0.64,
+        "labor_h_per_unit": 1.0
+      },
+      "source_ref": "Reparatur-Initiative / Circular DE"
+    },
+    {
+      "node_idx": 19,
+      "node_id": "Прачечная_Сервис",
+      "sector": "сервис",
+      "tier": 2.0,
+      "native_output_unit": "kg_wash",
+      "M3_MODERN_NORTH_DE_2026": {
+        "e_spec_kwh_per_unit": 1.1,
+        "eta_ex_prior": 0.48,
+        "labor_h_per_unit": 0.08
+      },
+      "M4_LOW_INPUT_REGEN_2026": {
+        "e_spec_kwh_per_unit": 0.85,
+        "eta_ex_prior": 0.58,
+        "labor_h_per_unit": 0.09
+      },
+      "source_ref": "Gewerbewäscherei Benchmark DE"
+    }
+  ]
+}

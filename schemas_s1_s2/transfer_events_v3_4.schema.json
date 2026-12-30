@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QBit S-1 Inter-Cell Participant Transfer Event (v3.4, distinct signers)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_record_id",
+    "effective_period_id",
+    "timestamp_utc",
+    "participant_pseudonym",
+    "from_cell_id",
+    "to_cell_id",
+    "signed_by_from_cell",
+    "from_signer_id",
+    "signed_by_to_cell",
+    "to_signer_id",
+    "record_kind"
+  ],
+  "properties": {
+    "source_record_id": {
+      "type": "string",
+      "pattern": "^TR-[A-Z0-9_-]{3,24}$"
+    },
+    "effective_period_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "participant_pseudonym": {
+      "type": "string",
+      "pattern": "^P-[0-9]{3,5}$"
+    },
+    "from_cell_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,32}$"
+    },
+    "to_cell_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,32}$"
+    },
+    "signed_by_from_cell": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false"
+      ]
+    },
+    "from_signer_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,24}$"
+    },
+    "signed_by_to_cell": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false"
+      ]
+    },
+    "to_signer_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,24}$"
+    },
+    "record_kind": {
+      "type": "string",
+      "const": "transfer_event"
+    }
+  }
+}

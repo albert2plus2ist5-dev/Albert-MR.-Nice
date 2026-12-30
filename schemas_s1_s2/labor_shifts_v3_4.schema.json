@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QBit S-2 Qualified Labor Shifts Record (v3.4)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_record_id",
+    "period_id",
+    "timestamp_utc",
+    "cell_id",
+    "node_id",
+    "tier",
+    "planned_qualified_shifts",
+    "actual_qualified_shifts",
+    "unit",
+    "record_kind"
+  ],
+  "properties": {
+    "source_record_id": {
+      "type": "string",
+      "pattern": "^LB-[A-Z0-9_-]{3,24}$"
+    },
+    "period_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,32}$"
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "tier": {
+      "type": "number",
+      "enum": [
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    "planned_qualified_shifts": {
+      "type": "number",
+      "exclusiveMinimum": 0.0
+    },
+    "actual_qualified_shifts": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "unit": {
+      "type": "string",
+      "const": "shift_eq"
+    },
+    "record_kind": {
+      "type": "string",
+      "const": "measurement"
+    }
+  }
+}

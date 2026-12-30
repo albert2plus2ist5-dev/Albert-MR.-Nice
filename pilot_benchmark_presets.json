@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "core_reference_sha256": "b5243dbfdf0715a536ee1de0ddc1d4534b3603e0bc4e97770e4560c9c0fad671",
+  "presets": [
+    {
+      "preset_id": "H1_TEMPLAR_1308",
+      "short_ru": "Тамплиеры\n(1308)",
+      "regime_class": "historical_preindustrial",
+      "allowed_tasks": [
+        "historical_audit",
+        "zero_fossil_stress"
+      ],
+      "gross_yield_kg_ha": 700.0,
+      "seed_share": 0.25,
+      "direct_labor_h_ha": 180.0,
+      "external_fossil_kwh_ha": 0.0,
+      "bio_draft_energy_kwh_ha": 420.0,
+      "market_surplus_share": 0.3,
+      "grid_eroi_op_default": 1.0,
+      "pv_epbt_years_ref": null,
+      "notes": "Инвентари комтурий Тамплиеров 1308-1313 гг.",
+      "net_yield_kg_ha": 525.0,
+      "labor_prod_kg_per_h": 2.9,
+      "fossil_kwh_per_kg": 0.0,
+      "eroi_food_nonsolar": 4.94,
+      "people_fed_per_ha": 1.96
+    },
+    {
+      "preset_id": "H2_NECHVOLODOV_1906",
+      "short_ru": "Нечволодов\n(1906)",
+      "regime_class": "historical_early_industrial",
+      "allowed_tasks": [
+        "historical_audit",
+        "monetary_anchor_stress"
+      ],
+      "gross_yield_kg_ha": 800.0,
+      "seed_share": 0.18,
+      "direct_labor_h_ha": 110.0,
+      "external_fossil_kwh_ha": 350.0,
+      "bio_draft_energy_kwh_ha": 360.0,
+      "market_surplus_share": 0.35,
+      "grid_eroi_op_default": 12.0,
+      "pv_epbt_years_ref": null,
+      "notes": "А.Д. Нечволодов «От разорения к достатку» (1906).",
+      "net_yield_kg_ha": 656.0,
+      "labor_prod_kg_per_h": 6.0,
+      "fossil_kwh_per_kg": 0.534,
+      "eroi_food_nonsolar": 3.65,
+      "people_fed_per_ha": 2.44
+    },
+    {
+      "preset_id": "M3_MODERN_NORTH_DE_2026",
+      "short_ru": "Север ФРГ\n(2026, KTBL)",
+      "regime_class": "modern_industrial",
+      "allowed_tasks": [
+        "pilot_2026_default",
+        "industrial_benchmark"
+      ],
+      "gross_yield_kg_ha": 7500.0,
+      "seed_share": 0.025,
+      "direct_labor_h_ha": 6.5,
+      "external_fossil_kwh_ha": 4800.0,
+      "bio_draft_energy_kwh_ha": 1.5,
+      "market_surplus_share": 0.95,
+      "grid_eroi_op_default": 10.0,
+      "pv_epbt_years_ref": 4.85,
+      "notes": "Destatis 2025/2026, KTBL Faustzahlen, Fraunhofer ISE 2026.",
+      "net_yield_kg_ha": 7312.5,
+      "labor_prod_kg_per_h": 1125.0,
+      "fossil_kwh_per_kg": 0.656,
+      "eroi_food_nonsolar": 6.02,
+      "people_fed_per_ha": 27.25
+    },
+    {
+      "preset_id": "M4_LOW_INPUT_REGEN_2026",
+      "short_ru": "Эко-пилот\n(2026, Орг.)",
+      "regime_class": "modern_low_input",
+      "allowed_tasks": [
+        "pilot_2026_low_fossil",
+        "transition_scenario"
+      ],
+      "gross_yield_kg_ha": 4600.0,
+      "seed_share": 0.045,
+      "direct_labor_h_ha": 11.0,
+      "external_fossil_kwh_ha": 1950.0,
+      "bio_draft_energy_kwh_ha": 2.5,
+      "market_surplus_share": 0.85,
+      "grid_eroi_op_default": 8.0,
+      "pv_epbt_years_ref": 4.85,
+      "notes": "KTBL Ökolandbau: отказ от синтетического азота.",
+      "net_yield_kg_ha": 4393.0,
+      "labor_prod_kg_per_h": 399.4,
+      "fossil_kwh_per_kg": 0.444,
+      "eroi_food_nonsolar": 8.9,
+      "people_fed_per_ha": 16.37
+    }
+  ]
+}
