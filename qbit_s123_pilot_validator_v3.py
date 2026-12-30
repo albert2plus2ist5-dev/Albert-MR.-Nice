@@ -38,6 +38,7 @@ class PilotPackLoader:
         "ogas_boundary_flows_template.csv": "schemas_s3/ogas_bus_v3_4_template.csv",
         "lca_projects_template.csv": "schemas_s3/lca_projects_template.csv",
         "lca_projects.schema.json": "schemas_s3/lca_projects.schema.json",
+        "ogas_boundary_flows.schema.json": "schemas_s3/ogas_boundary_flows.schema.json",
     }
 
     def __init__(self, zip_path: str = PACK_ZIP_PATH, search_dirs: Tuple[str, ...] = (
