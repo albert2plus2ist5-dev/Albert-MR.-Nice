@@ -1,0 +1,3 @@
+source_record_id,sent_value,received_value,nominal_loss_rate
+OG-0001,1000.0,980.0,0.02
+OG-0002,1000.0,900.0,0.02
