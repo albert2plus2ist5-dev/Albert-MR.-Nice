@@ -1,3 +1,4 @@
-source_record_id,sent_value,received_value,nominal_loss_rate
-OG-0001,1000.0,980.0,0.02
-OG-0002,1000.0,900.0,0.02
+source_record_id,timestamp_utc,sender_id,receiver_id,sender_meter_id,receiver_meter_id,calibration_id,sent_value,received_value,nominal_loss_rate,unit,record_kind
+OG-2026-0001,2026-12-18T10:00:00Z,Электростанция_1,Пекарня_Центр,MTR-E01,MTR-P04,CAL-2026-E01,1000.0,980.0,0.02,kWh,measurement
+OG-2026-0002,2026-12-18T10:01:00Z,Электростанция_2,Пекарня_Район,MTR-E02,MTR-P05,CAL-2026-E02,1000.0,1130.0,0.02,kWh,measurement
+OG-2026-0003,2026-12-18T10:02:00Z,Котельная_Теплосеть,Больница,MTR-H01,MTR-H02,CAL-2026-H01,500.0,490.0,0.02,kWh,measurement
