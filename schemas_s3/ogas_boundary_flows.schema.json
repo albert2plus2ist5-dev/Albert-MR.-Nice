@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Minimal OGAS boundary flows (synthetic, for CI)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_record_id", "sent_value", "received_value", "nominal_loss_rate"],
+  "properties": {
+    "source_record_id": {"type": "string"},
+    "sent_value": {"type": "number", "minimum": 0},
+    "received_value": {"type": "number", "minimum": 0},
+    "nominal_loss_rate": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}
