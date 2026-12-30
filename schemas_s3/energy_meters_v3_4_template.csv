@@ -1,0 +1,5 @@
+source_record_id,period_id,timestamp_utc,cell_id,node_id,meter_id,calibration_id,meter_role,carrier_type,temp_c,t_ambient_c,e_gross_kwh,e_self_kwh,input_exergy_kwh,eta_ex_measured,unit,record_kind
+EM-2026-0001,2026-12-18,2026-12-18T10:00:00Z,CELL-FL-01,Электростанция_1,MTR-E01,CAL-2026-E01,primary_generation,electricity,NA,NA,1000.0,100.0,NA,0.88,kWh,measurement
+EM-2026-0002,2026-12-18,2026-12-18T10:00:00Z,CELL-FL-01,Котельная_Теплосеть,MTR-H01,CAL-2026-H01,primary_generation,heat,90.0,25.0,1000.0,50.0,NA,0.85,kWh,measurement
+EM-2026-0003,2026-12-18,2026-12-18T10:00:00Z,CELL-FL-01,Тепловой_Насос_Сброс,MTR-H02,CAL-2026-H02,secondary_conversion,heat,40.0,25.0,1000.0,100.0,150.0,0.80,kWh,measurement
+EM-2026-0004,2026-12-18,2026-12-18T10:00:00Z,CELL-FL-01,Холодильник_Больница,MTR-C01,CAL-2026-C01,secondary_conversion,cooling,4.0,25.0,500.0,50.0,120.0,0.75,kWh,measurement

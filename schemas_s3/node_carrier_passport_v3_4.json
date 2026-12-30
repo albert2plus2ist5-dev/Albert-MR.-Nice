@@ -1,0 +1,32 @@
+{
+  "schema_version": "3.4",
+  "core_reference_sha256": "b5243dbfdf0715a536ee1de0ddc1d4534b3603e0bc4e97770e4560c9c0fad671",
+  "node_carriers": {
+    "Электростанция_1": [
+      "electricity"
+    ],
+    "Электростанция_2": [
+      "electricity"
+    ],
+    "Котельная_Теплосеть": [
+      "heat"
+    ],
+    "Тепловой_Насос_Сброс": [
+      "heat"
+    ],
+    "Холодильник_Больница": [
+      "cooling"
+    ],
+    "Морозильник_Рынок": [
+      "cooling"
+    ],
+    "Грузовой_автопарк": [
+      "chemical_fuel",
+      "electricity"
+    ],
+    "Пекарня_Центр": [
+      "heat",
+      "electricity"
+    ]
+  }
+}

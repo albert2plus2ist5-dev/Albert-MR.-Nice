@@ -1,0 +1,2 @@
+source_record_id,effective_period_id,timestamp_utc,participant_pseudonym,from_cell_id,to_cell_id,signed_by_from_cell,from_signer_id,signed_by_to_cell,to_signer_id,record_kind
+TR-2026-0001,2026-12-19,2026-12-18T18:00:00Z,P-001,CELL-FL-01,CELL-FL-02,true,SGN-FL01-A,true,SGN-FL02-B,transfer_event
