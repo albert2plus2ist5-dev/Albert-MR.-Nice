@@ -1,0 +1,43 @@
+name: QBit Verify
+
+on:
+  push:
+    branches: [main, release/qbit-v3-5-full]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify core SHA-256
+        run: |
+          echo "b5243dbfdf0715a536ee1de0ddc1d4534b3603e0bc4e97770e4560c9c0fad671  QBit_v1_5_verified_RU.py" > core_sha256.lock
+          sha256sum -c core_sha256.lock
+
+      - name: Run Stage 01 (core)
+        run: python run_stage01_core.py
+
+      - name: Run OPT-4 Chronos
+        run: python test_opt4_chronos.py
+
+      - name: Run all checks
+        run: python run_all_checks.py
+
+      - name: Run Stage 03 full contour
+        run: python run_stage03_full_contour.py
+
+      - name: Final core SHA-256 check
+        run: sha256sum -c core_sha256.lock
