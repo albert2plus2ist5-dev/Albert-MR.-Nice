@@ -9,6 +9,10 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      MPLBACKEND: "Agg"
     steps:
       - uses: actions/checkout@v4
 
@@ -23,9 +27,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Verify core SHA-256
-        run: |
-          echo "b5243dbfdf0715a536ee1de0ddc1d4534b3603e0bc4e97770e4560c9c0fad671  QBit_v1_5_verified_RU.py" > core_sha256.lock
-          sha256sum -c core_sha256.lock
+        run: sha256sum -c core_sha256.lock
 
       - name: Run Stage 01 (core)
         run: python run_stage01_core.py
