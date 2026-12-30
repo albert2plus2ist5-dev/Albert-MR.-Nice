@@ -172,7 +172,14 @@ def compute_non_compensatory_phi(needs_rows, required_categories=tuple(sorted(AL
         return {"phi_I_min": 0.0, "worst_participant": "NONE", "worst_category": "missing", "phi_by_category_min": {c: 0.0 for c in required_categories}, "uncovered_records": [], "missing_records_count": len(required_categories), "naive_average_diagnostic": 0.0, "masked_deficit_trap": False}
     by_p, by_cat, deficits, ratios, missing_cnt = {}, {}, [], [], 0
     for r in needs_rows:
-        u, c = r["participant_pseudonym"], r["category"]; ratio = r["delivered_qty"] / r["need_qty"]
+        u, c = r["participant_pseudonym"], r["category"]
+        need = float(r.get("need_qty") or 0.0)
+        delivered = float(r.get("delivered_qty") or 0.0)
+        # no_need_confirmed rows with need_qty == 0 are not a deficit; treat as fully satisfied
+        if need <= EPS:
+            ratio = 1.0
+        else:
+            ratio = delivered / need
         ratios.append(ratio); by_p.setdefault(u, {})[c] = ratio; by_cat.setdefault(c, []).append(ratio)
         if ratio < 1.0 - EPS: deficits.append({"participant": u, "category": c, "ratio": round(ratio, 4)})
     if fail_closed_missing is not True:
