@@ -24,6 +24,7 @@ def main() -> None:
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env.setdefault("MPLBACKEND", "Agg")
+    env["PYTHONIOENCODING"] = "utf-8"
     h0 = sha256_file(CORE_FILE)
     assert h0 == EXPECTED_SHA256, f"SHA mismatch BEFORE: {h0}"
     print("=" * 102)
@@ -64,12 +65,22 @@ def main() -> None:
     ]
     for sc in scripts:
         t0 = time.time()
-        r = subprocess.run([sys.executable, sc], capture_output=True, text=True, env=env, timeout=140)
+        r = subprocess.run(
+            [sys.executable, sc],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env=env,
+            timeout=140,
+        )
+        stdout = r.stdout or ""
+        stderr = r.stderr or ""
         if r.returncode != 0:
-            print(f"  [FAIL] {sc}\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
+            print(f"  [FAIL] {sc}\n{stdout[-1500:]}\n{stderr[-1500:]}")
             sys.exit(r.returncode)
         print(f"  [PASS | {time.time()-t0:5.2f}s] {sc}")
-        for ln in r.stdout.splitlines():
+        for ln in stdout.splitlines():
             if "[REAL E2E 30d ADAPTER]" in ln:
                 print("   ", ln.strip())
 
