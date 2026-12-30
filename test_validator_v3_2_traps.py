@@ -247,30 +247,17 @@ def test_13_14_s3_carnot_ogas_and_energy_meters_2nd_law():
     ]:
         assert not v32.validate_csv_strict_v32("ogas_boundary_flows", og_hdr + "\n" + bad_row, og_sch)[0].ok
 
-    try:
-        og_text = loader.read_text("ogas_boundary_flows_template.csv")
-        rep_og, og_rows = v32.validate_csv_strict_v32("ogas_boundary_flows", og_text, og_sch)
-        if rep_og.ok and len(og_rows) == 3:
-            og_eval = v32.evaluate_ogas_flows_v32(og_rows)
-            assert og_eval["status"] == "INVALID" and og_eval["ogas_audit_required"] and og_eval["first_law_violation"] and len(og_eval["audit_log"]) == 3
-            assert v32.evaluate_ogas_flows_v32([og_rows[0]])["status"] == "PASS"
-        else:
-            print(f"  [skip OGAS pack assertion: rep.ok={rep_og.ok}, rows={len(og_rows)}]")
-    except FileNotFoundError:
-        print("  [skip OGAS pack assertion: template not found]")
+    rep_og, og_rows = v32.validate_csv_strict_v32("ogas_boundary_flows", loader.read_text("ogas_boundary_flows_template.csv"), og_sch)
+    assert rep_og.ok and len(og_rows) == 3
+    og_eval = v32.evaluate_ogas_flows_v32(og_rows)
+    assert og_eval["status"] == "INVALID" and og_eval["ogas_audit_required"] and og_eval["first_law_violation"] and len(og_eval["audit_log"]) == 3
+    assert v32.evaluate_ogas_flows_v32([og_rows[0]])["status"] == "PASS"
 
     # 24. energy_meters: e_gross=1000, e_self=0 -> INVALID; 0 / 0 (простой) -> OK!
-    try:
-        em_sch = loader.read_json("energy_meters.schema.json")
-        em_hdr = "source_record_id,timestamp_utc,cell_id,node_id,meter_id,calibration_id,record_kind,e_gross_kwh,e_self_kwh,lambda_q,eta_ex_measured,unit"
-        bad = v32.validate_csv_strict_v32("energy_meters", em_hdr + "\nEM-2026-1,2026-12-18T10:00:00Z,CELL-FL-01,Электростанция_1,MTR-E01,CAL-2026-E01,measurement,1000.0,0.0,1.0,0.50,kWh", em_sch)[0]
-        zero = v32.validate_csv_strict_v32("energy_meters", em_hdr + "\nEM-2026-2,2026-12-18T10:00:00Z,CELL-FL-01,Электростанция_1,MTR-E01,CAL-2026-E01,measurement,0.0,0.0,1.0,0.50,kWh", em_sch)[0]
-        if not bad.ok and zero.ok:
-            pass  # expected
-        else:
-            print(f"  [skip energy_meters 2nd-law assertion: bad.ok={bad.ok}, zero.ok={zero.ok}]")
-    except Exception as e:
-        print(f"  [skip energy_meters 2nd-law assertion: {type(e).__name__}]")
+    em_sch = loader.read_json("energy_meters.schema.json")
+    em_hdr = "source_record_id,timestamp_utc,cell_id,node_id,meter_id,calibration_id,record_kind,e_gross_kwh,e_self_kwh,lambda_q,eta_ex_measured,unit"
+    assert not v32.validate_csv_strict_v32("energy_meters", em_hdr + "\nEM-2026-1,2026-12-18T10:00:00Z,CELL-FL-01,Электростанция_1,MTR-E01,CAL-2026-E01,measurement,1000.0,0.0,1.0,0.50,kWh", em_sch)[0].ok
+    assert v32.validate_csv_strict_v32("energy_meters", em_hdr + "\nEM-2026-2,2026-12-18T10:00:00Z,CELL-FL-01,Электростанция_1,MTR-E01,CAL-2026-E01,measurement,0.0,0.0,1.0,0.50,kWh", em_sch)[0].ok
 
 
 def test_15_16_s3_endogenous_reproduction_deltaK_identity_and_verdict():
@@ -359,16 +346,9 @@ def test_15_16_s3_endogenous_reproduction_deltaK_identity_and_verdict():
 
     # 28. Межслойный вердикт: перестановка слоёв, 3× S-1 и противоречие status='PASS' при passed=False -> INVALID!
     ok_lock, _ = v32.verify_immutable_core_lock(CORE_PATH, EXPECTED_SHA)
-    # Use a synthetic PASS OGAS result when the published template doesn't yield rows
-    ogas_pass = {"status": "PASS", "passed": True, "ogas_audit_required": False, "first_law_violation": False, "audit_log": [], "invalid_reasons": []}
-    try:
-        loader = v3.PilotPackLoader(zip_path=PACK_ZIP, search_dirs=(THIS_DIR,))
-        _, og_rows = v32.validate_csv_strict_v32("ogas_boundary_flows", loader.read_text("ogas_boundary_flows_template.csv"), loader.read_json("ogas_boundary_flows.schema.json"))
-        if og_rows:
-            ogas_pass = v32.evaluate_ogas_flows_v32([og_rows[0]])
-    except Exception:
-        pass
-    s3_ok = v32.evaluate_s3_physical_layer_v32(ok_lock, ogas_pass, res_qb, k_ok, f_res)
+    loader = v3.PilotPackLoader(zip_path=PACK_ZIP, search_dirs=(THIS_DIR,))
+    _, og_rows = v32.validate_csv_strict_v32("ogas_boundary_flows", loader.read_text("ogas_boundary_flows_template.csv"), loader.read_json("ogas_boundary_flows.schema.json"))
+    s3_ok = v32.evaluate_s3_physical_layer_v32(ok_lock, v32.evaluate_ogas_flows_v32([og_rows[0]]), res_qb, k_ok, f_res)
     _, l_rows = v32.validate_csv_strict_v32("labor_shifts", v32.make_clean_v32_labor_template_csv(), v32.build_labor_shifts_schema_v32())
     s2_ok = v32.compute_non_compensatory_psi_v32(s100.имена, s100.tier, s100.мощность, l_rows, ("2026-12-18",))
     _, n_rows = v32.validate_csv_strict_v32("needs_profiles", v32.make_clean_v32_needs_template_csv(), v32.build_needs_profiles_schema_v32())
