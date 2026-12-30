@@ -3,3 +3,5 @@
 .pytest_cache/
 .venv/
 *.zip
+
+!qbit_pilot_schemas_pack.zip
