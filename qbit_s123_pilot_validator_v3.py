@@ -36,7 +36,8 @@ class PilotPackLoader:
         "needs_profiles_template.csv": "schemas_s1_s2/needs_profiles_v3_4_template.csv",
         "needs_profiles.schema.json": "schemas_s1_s2/needs_profiles_v3_4.schema.json",
         "ogas_boundary_flows_template.csv": "schemas_s3/ogas_bus_v3_4_template.csv",
-        # lca and invalid-test files are not present; loader will still raise if requested
+        "lca_projects_template.csv": "schemas_s3/lca_projects_template.csv",
+        "lca_projects.schema.json": "schemas_s3/lca_projects.schema.json",
     }
 
     def __init__(self, zip_path: str = PACK_ZIP_PATH, search_dirs: Tuple[str, ...] = (
