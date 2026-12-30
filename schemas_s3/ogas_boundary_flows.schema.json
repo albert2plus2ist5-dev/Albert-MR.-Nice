@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OGAS boundary flows (synthetic for CI, matches v3.2 trap expectations)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_record_id", "timestamp_utc", "sender_id", "receiver_id",
+    "sender_meter_id", "receiver_meter_id", "calibration_id",
+    "sent_value", "received_value", "nominal_loss_rate", "unit", "record_kind"
+  ],
+  "properties": {
+    "source_record_id": {"type": "string"},
+    "timestamp_utc": {"type": "string"},
+    "sender_id": {"type": "string"},
+    "receiver_id": {"type": "string"},
+    "sender_meter_id": {"type": "string"},
+    "receiver_meter_id": {"type": "string"},
+    "calibration_id": {"type": "string"},
+    "sent_value": {"type": "number", "minimum": 0},
+    "received_value": {"type": "number", "minimum": 0},
+    "nominal_loss_rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "unit": {"type": "string"},
+    "record_kind": {"type": "string"}
+  }
+}
